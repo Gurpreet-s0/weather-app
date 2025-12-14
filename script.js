@@ -11,7 +11,6 @@ async function getweather(city){
     let feellike = Math.floor(Math.abs(273 - data.main.feels_like))
     let humidity = data.main.humidity
     let pressure = data.main.pressure
-    console.log(vibe)
 
     let temp2 = document.querySelector(".temp")
     let vibe2 = document.querySelector(".vibe")
@@ -62,10 +61,23 @@ button.addEventListener("click",function(){
 
 let body = document.querySelector("body")
 let center = document.querySelector(".center")
+let dark = false
+
 theme.addEventListener("click",function(){
+   if (dark == false){
     theme.style.color = "var(--bg-primary-color)"
     body.style.backgroundColor = "var(--bg-secondary-color)"
     center.style.color = "var(--bg-primary-color)"
     button.style.backgroundColor = "var(--bg-primary-color)"
     button.style.color = "var(--bg-secondary-color)"
+    dark = true
+    }
+    else{
+        theme.style.color = "var(--bg-secondary-color)"
+    body.style.backgroundColor = "var(--bg-primary-color)"
+    center.style.color = "var(--bg-secondary-color)"
+    button.style.backgroundColor = "var(--bg-secondary-color)"
+    button.style.color = "var(--bg-primary-color)"
+    dark = false
+    }
 })
